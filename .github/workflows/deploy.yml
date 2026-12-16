@@ -48,10 +48,10 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: public
- test:
-  needs: build
-  runs-on: ubuntu-latest
-  steps:
+  test:
+   needs: build
+   runs-on: ubuntu-latest
+   steps:
    - uses: actions/checkout@v7
    - name: 每篇都要有 title 和 date
     run: |
