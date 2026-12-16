@@ -48,9 +48,19 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: public
- 
+ test:
+  needs: build
+  runs-on: ubuntu-latest
+  steps:
+   - uses: actions/checkout@v7
+   - name: 每篇都要有 title 和 date
+    run: |
+     find content -name '*.md' | while read -r f; do
+      grep -q '^title:' "$f" || { echo "缺 title：$f"; exit 1; }
+      grep -q '^date:' "$f" || { echo "缺 date：$f"; exit 1; }
+     done
   deploy:
-    needs: build
+    needs: test
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
