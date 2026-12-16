@@ -1,6 +1,6 @@
 ---
 title: Welcome to Quartz
-date: YYYY-MM-DD
+date: 2026-12-16
 ---
 
 This is a blank Quartz installation.
