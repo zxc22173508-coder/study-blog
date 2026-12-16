@@ -41,7 +41,7 @@ jobs:
       - name: Install Dependencies
         run: npm ci
       - name: Install Quartz plugins
-        run: node quartz/bootstrap-cli.mjs install
+        run: node quartz/bootstrap-cli.mjs plugin install
       - name: Build Quartz
         run: node quartz/bootstrap-cli.mjs build
       - name: Upload artifact
