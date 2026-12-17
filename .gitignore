@@ -1,0 +1,43 @@
+# ===== Quartz 套件與建置產物（不用進倉庫）=====
+node_modules
+public
+prof
+tsconfig.tsbuildinfo
+.quartz-cache
+.quartz/
+quartz/cli/tui/dist/
+.turbo/
+.replit
+replit.nix
+.DS_Store
+Thumbs.db
+
+# ===== 只留在我電腦：原始素材、AI 整理的概念頁 =====
+raw/
+wiki/
+
+# ===== 草稿與日記 =====
+草稿/
+日記/
+drafts/
+journal/
+private/
+*.draft.md
+不該公開.md
+
+# ===== Obsidian 個人設定 =====
+.obsidian/
+.trash/
+
+# ===== 金鑰、密碼、憑證 =====
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+id_rsa*
+id_ed25519*
+credentials*
+*.kdbx
