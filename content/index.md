@@ -1,7 +1,9 @@
 ---
-title: Welcome to Quartz
-date: 2026-12-16
+title: 網工班學習歷程
+date: 2026-12-17
 ---
 
-This is a blank Quartz installation.
-See the [documentation](https://quartz.jzhao.xyz) for how to get started.
+這裡是我在資安與雲端架構工程師轉職班的學習紀錄。每學一段就寫一篇，寫給未來的自己。
+
+- [[關於我]]
+- [[我的學習部落格會怎麼運作]]
