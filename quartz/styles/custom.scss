@@ -1,3 +1,27 @@
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
+
+// 左側欄從 320px 縮成 280px：剛好放得下標題「網工班學習歷程」一行
+$leftWidth: 280px;
+
+// 平板：左側欄縮窄
+@media #{$tablet} {
+  .page[data-frame="default"] > #quartz-body {
+    grid-template-columns: $leftWidth minmax(0, 1fr);
+  }
+}
+
+// 桌機：左側欄縮窄；右側欄是空的時候（文章頁、資料夾頁、標籤頁）改成兩欄，
+// 讓文章和圖片用掉原本右側欄的寬度
+@media #{$desktop} {
+  .page[data-frame="default"] > #quartz-body {
+    grid-template-columns: $leftWidth minmax(0, 1fr) #{$sidePanelWidth};
+  }
+  .page[data-frame="default"] > #quartz-body:not(:has(> .sidebar.right > *)) {
+    grid-template:
+      "grid-sidebar-left grid-header"
+      "grid-sidebar-left grid-center"
+      "grid-sidebar-left grid-footer" / $leftWidth minmax(0, 1fr);
+  }
+}
