@@ -62,7 +62,7 @@
 node quartz/bootstrap-cli.mjs build --serve
 ```
 
-然後打開 http://localhost:8080/study-blog/ 。按 `Ctrl + C` 結束。
+然後打開 http://localhost:8080/ （本機預覽不用加 /study-blog/）。按 `Ctrl + C` 結束。
 
 ## 出問題時
 
