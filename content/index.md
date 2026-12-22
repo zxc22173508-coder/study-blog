@@ -8,5 +8,5 @@ date: 2026-12-17
 - [[關於我]]
 - [[部落格建置流程圖|我的學習部落格怎麼運作：文章從電腦到網路的五站]]
 - [[CCNA綜合Lab|CCNA 綜合 Lab：VLAN、路由、ACL、NAT、IPsec VPN]]
-- [[Git協作與Docker整體概念|從 git push 到容器：Git 協作、CI/CD 與 Docker 整體概念]]
+- [[Git協作與Docker整體概念|Git、GitHub、CI/CD 與 Docker 整體概念]]
 - [[Kubernetes架構與元件|Kubernetes 入門：一張圖看懂 K8s 架構與各元件分工]]
