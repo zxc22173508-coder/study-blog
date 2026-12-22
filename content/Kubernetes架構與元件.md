@@ -72,7 +72,7 @@ kubelet 有幾個容易搞混的地方：
 
 ## 串起來：打一個指令之後發生什麼
 
-![kubectl create deployment 之後的五個步驟](attachments/pod-creation-flow.png)
+![kubectl create deployment 之後的五個步驟|652](attachments/pod-creation-flow.png)
 
 以 `kubectl create deployment nginx --image=nginx --replicas=3` 為例：
 
@@ -104,8 +104,6 @@ kubectl create deployment nginx --image=nginx    # 起 Deployment，再由它建
 
 Deployment 底下其實是三層：Deployment 管版本與更新，ReplicaSet 管 Pod 數量，Pod 才是真正跑容器的地方。所以用 Deployment 建出的 Pod 名稱會長成 `nginx-7db9fccd9b-m529g`，中間那段是 ReplicaSet 的編號。
 
-實作時我踩到一個點：刪 Deployment 底下的 Pod，刪了又會冒出新的。要讓服務停掉，得刪 Deployment 本身，或 `scale` 到 0。
-
 ## 這些物件會分散在不同節點嗎？
 
 不是全部。只有 **Pod** 會真的被放到某台節點上跑。Deployment、Service、ConfigMap、Secret 都只是存在 etcd 裡的設定紀錄。
@@ -121,4 +119,4 @@ Deployment 底下其實是三層：Deployment 管版本與更新，ReplicaSet �
 - 控制平面負責做決定，工作節點負責幹活，所有溝通都經過 API Server。
 - 正式服務一律交給 Deployment 管，直接起的 Pod 只拿來除錯。
 
-下一篇打算整理怎麼用這些觀念在 K8s 上架 WordPress + MariaDB。
+
