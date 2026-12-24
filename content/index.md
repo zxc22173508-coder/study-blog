@@ -10,4 +10,4 @@ date: 2026-12-17
 - [[CCNA綜合Lab|CCNA 綜合 Lab：VLAN、路由、ACL、NAT、IPsec VPN]]
 - [[Git協作與Docker整體概念|Git、GitHub、CI/CD 與 Docker 整體概念]]
 - [[Kubernetes架構與元件|Kubernetes 入門：一張圖看懂 K8s 架構與各元件分工]]
-- [[AWS經典架構|AWS 經典架構：EC2、VPC、監控與部署]]
+- [[AWS經典架構|AWS 經典架構：EC2、VPC、S3、監控與部署]]

@@ -1,5 +1,5 @@
 ---
-title: AWS 經典架構：EC2、VPC、監控與部署
+title: AWS 經典架構：EC2、VPC、S3、監控與部署
 date: 2026-12-21
 tags:
   - AWS
