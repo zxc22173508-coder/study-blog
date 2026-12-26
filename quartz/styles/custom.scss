@@ -95,3 +95,13 @@ article img {
   height: auto;
   margin: 1.5rem auto;
 }
+
+// ===== 上方空隙縮小：左側欄和文章標題區原本離頂端 6rem，改成 2.5rem =====
+@media #{$tablet}, #{$desktop} {
+  .page > #quartz-body .sidebar {
+    padding-top: 2.5rem;
+  }
+  .page > #quartz-body .page-header {
+    margin-top: 2.5rem;
+  }
+}
