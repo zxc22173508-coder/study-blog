@@ -20,7 +20,7 @@ K8s 是**聲明式**的系統：你不用告訴它「在哪台機器開幾個容
 
 ## 架構總覽
 
-![K8s 架構：所有元件都只跟 API Server 溝通](attachments/k8s-architecture.png)
+![K8s 架構：所有元件都只跟 API Server 溝通|760](attachments/k8s-architecture.png)
 
 K8s 叢集分成兩種機器：
 
@@ -50,7 +50,7 @@ K8s 叢集分成兩種機器：
 
 ### Controller Manager：自癒是怎麼來的
 
-![控制迴圈：觀察、比對、行動](attachments/self-healing-loop.png)
+![控制迴圈：觀察、比對、行動|760](attachments/self-healing-loop.png)
 
 Controller Manager 裡面其實跑了一群控制器，每個都在重複「觀察 → 比對 → 行動」。例如 ReplicaSet 控制器發現「要 3 個 Pod、現在只有 2 個」，就補建 1 個。
 
@@ -86,7 +86,7 @@ kubelet 有幾個容易搞混的地方：
 
 ## 直接起 Pod 和用 Deployment 差在哪
 
-![直接起 Pod 與用 Deployment 的差別](attachments/pod-vs-deployment.png)
+![直接起 Pod 與用 Deployment 的差別|760](attachments/pod-vs-deployment.png)
 
 ```bash
 kubectl run nginx --image=nginx                  # 直接起一個 Pod

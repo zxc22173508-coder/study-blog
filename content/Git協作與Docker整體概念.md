@@ -26,7 +26,7 @@ tags:
 
 遠端儲存庫（Repo，放在 GitHub 上）是整張圖的中心。自己的電腦、同事的電腦、自動化流程，全部都圍著它轉：程式推進去、從裡面拉出來，推進去的那一刻也會觸發自動化。
 
-![第一張圖：以遠端儲存庫為中心的 Git 協作與 CI/CD 概念圖](attachments/git-cicd-docker-overview.png)
+![第一張圖：以遠端儲存庫為中心的 Git 協作與 CI/CD 概念圖|760](attachments/git-cicd-docker-overview.png)
 
 ### ① 自己開發：單人 Git 流程
 
@@ -82,7 +82,7 @@ CI/CD 帶來的好處：
 
 ## 第二張圖：應用封裝 Docker
 
-![第二張圖：應用封裝 Docker 整體圖](attachments/docker-overview.png)
+![第二張圖：應用封裝 Docker 整體圖|760](attachments/docker-overview.png)
 
 ### 從 Dockerfile 到容器
 
