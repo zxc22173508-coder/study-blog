@@ -18,30 +18,30 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      header: Schibsted Grotesk
-      body: Source Sans Pro
-      code: IBM Plex Mono
+      header: Noto Serif TC
+      body: Noto Sans TC
+      code: JetBrains Mono
     colors:
       lightMode:
-        light: "#faf8f8"
-        lightgray: "#e5e5e5"
-        gray: "#727272"
-        darkgray: "#4e4e4e"
-        dark: "#2b2b2b"
-        secondary: "#284b63"
-        tertiary: "#587971"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#fff23688"
+        light: "#f7f2e8"
+        lightgray: "#e3d9c6"
+        gray: "#6b6153"
+        darkgray: "#3d372f"
+        dark: "#2e2a24"
+        secondary: "#9a3f1c"
+        tertiary: "#b5532a"
+        highlight: rgba(154, 63, 28, 0.10)
+        textHighlight: "#f3d48a88"
       darkMode:
-        light: "#161618"
-        lightgray: "#393639"
-        gray: "#7f7f7f"
-        darkgray: "#d4d4d4"
-        dark: "#ebebec"
-        secondary: "#7b97aa"
-        tertiary: "#84a59d"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#b3aa0288"
+        light: "#1c1915"
+        lightgray: "#3a342c"
+        gray: "#a39887"
+        darkgray: "#d9d1c3"
+        dark: "#f2ebdd"
+        secondary: "#e0895f"
+        tertiary: "#f0a77f"
+        highlight: rgba(224, 137, 95, 0.15)
+        textHighlight: "#8a6a1c88"
   links:
     markdownLinkResolution: shortest
   contentIndex:
@@ -109,7 +109,7 @@ plugins:
     enabled: false
     order: 92
   - source: "@quartz-themes/core"
-    enabled: true
+    enabled: false
     options:
       theme: default
       mode: both

@@ -25,3 +25,73 @@ $leftWidth: 280px;
       "grid-sidebar-left grid-footer" / $leftWidth minmax(0, 1fr);
   }
 }
+
+// ===== 方案 A 的架構 + 方案 C 的色調 =====
+// 左側欄：淡底色＋右邊一條細線，跟文章區分開（手機版側欄在上方，不加）
+@media #{$tablet}, #{$desktop} {
+  .page > #quartz-body .sidebar.left {
+    background: color-mix(in srgb, var(--lightgray) 30%, var(--light));
+    border-right: 1px solid var(--lightgray);
+  }
+}
+
+// 表格：表頭加淡色底
+article table thead tr {
+  background: var(--highlight);
+}
+
+// ===== 左側「探索」文章清單 =====
+// 標題「探索」：小一點、灰色，跟文章名稱分開
+.explorer button.desktop-explorer,
+.explorer button.desktop-explorer h2 {
+  color: var(--gray);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+}
+
+// 清單和捲軸之間留空，不要貼邊
+.explorer-content {
+  padding-right: 0.75rem;
+}
+.explorer-content ul li {
+  margin: 2px 0;
+}
+
+// 一般文章：正常粗細、深褐色，每一項有內距，滑過去有淡底色
+.explorer-content ul li > a {
+  display: block;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  font-weight: 400;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--darkgray);
+  opacity: 1;
+}
+.explorer-content ul li > a:hover {
+  background: var(--highlight);
+  color: var(--secondary);
+}
+
+// 目前這篇：磚紅色、粗體、淡紅底
+.explorer-content ul li > a.active {
+  background: var(--highlight);
+  color: var(--secondary);
+  font-weight: 700;
+}
+
+// ===== 文章區：跟左側欄的分隔線拉開距離 =====
+@media #{$tablet}, #{$desktop} {
+  .page[data-frame="default"] > #quartz-body {
+    column-gap: 3.5rem;
+    padding-right: 3rem;
+  }
+}
+
+// ===== 文章裡的圖片：置中，最寬 900px =====
+article img {
+  display: block;
+  max-width: min(100%, 900px);
+  height: auto;
+  margin: 1.5rem auto;
+}
