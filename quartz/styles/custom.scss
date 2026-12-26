@@ -105,3 +105,9 @@ article img {
     margin-top: 2.5rem;
   }
 }
+
+// ===== 右側欄是空的時候整個隱藏 =====
+// 空的右側欄還是一個 100vh 高的區塊，被擠到頁面最下面，造成底部一大片空白
+.page > #quartz-body .sidebar.right:not(:has(> *)) {
+  display: none;
+}
