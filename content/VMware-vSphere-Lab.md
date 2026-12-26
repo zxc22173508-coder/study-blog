@@ -16,13 +16,7 @@ tags: [VMware, 虛擬化]
 
 ## 環境與規格
 
-| 機器 | 跑在哪裡 | CPU | RAM | 硬碟 | IP | 角色 |
-|---|---|---|---|---|---|---|
-| ad2016v7 | Workstation | 2 | 2 GB | 60 GB | 192.168.154.100 | Windows Server 2016：AD、DNS、iSCSI Target |
-| esxiv701 | Workstation | 2 | 14 GB | 200 GB | 192.168.154.101 | ESXi 7.0.3，上面跑 vCenter |
-| esxiv702 | Workstation | 2 | 8 GB | 200 GB | 192.168.154.102 | ESXi 7.0.3，叢集第二台主機 |
-| vcsav7 | esxiv701 裡面 | 2 | 10 GB | | 192.168.154.250 | vCenter Server Appliance 7 |
-| vm01 | 叢集裡 | 1 | 1 GB | 6 GB | 192.168.154.11 | CentOS 6 測試機，用來練 FT |
+![環境與規格：ad2016v7、esxiv701、esxiv702、vcsav7、vm01 五台機器的 CPU、RAM、硬碟、IP 與角色](attachments/vmware-lab-specs.png)
 
 所有機器都在同一個網段 192.168.154.0/24，網域是 ckc102lab04.local。
 
