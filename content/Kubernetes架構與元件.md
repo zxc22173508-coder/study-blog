@@ -61,7 +61,7 @@ Controller Manager 裡面其實跑了一群控制器，每個都在重複「觀�
 | 元件 | 功能 |
 | --- | --- |
 | kubelet | 節點上的現場管理員：接收派工、叫 runtime 啟動容器、做健康檢查、回報狀態 |
-| kube-proxy | 把 Service 的流量轉給後面的 Pod |
+| kube-proxy | 把 Service 的流量轉給後面的 Pod（Service 是一群 Pod 的固定入口，名字和 IP 不會變） |
 | Container Runtime | 真正跑容器的程式，課堂環境是 containerd |
 
 kubelet 有幾個容易搞混的地方：
@@ -104,19 +104,40 @@ kubectl create deployment nginx --image=nginx    # 起 Deployment，再由它建
 
 Deployment 底下其實是三層：Deployment 管版本與更新，ReplicaSet 管 Pod 數量，Pod 才是真正跑容器的地方。所以用 Deployment 建出的 Pod 名稱會長成 `nginx-7db9fccd9b-m529g`，中間那段是 ReplicaSet 的編號。
 
+## Pod 的資料存在哪
+
+![沒掛 Volume，資料跟著 Pod 消失|760](attachments/k8s-pod-storage.png)
+
+程式在容器裡新增或修改的檔案，預設都存在容器自己裡面，容器不見，檔案就跟著不見。所以下面幾種情況，資料都會消失：
+
+- Pod 被刪掉，或被 Deployment 重建成新的 Pod。
+- Pod 被排到別台節點。
+- 容器崩潰後被原地重啟（會從映像檔重新建立容器）。
+
+要讓資料留下來，就要掛 **Volume**：把容器裡的某個資料夾，接到容器外面的儲存空間。容器寫進那個資料夾的東西，實際上寫在外面，Pod 換掉也不會跟著消失。
+
+| 存法 | 資料存在哪 | 能活多久 |
+| --- | --- | --- |
+| 不掛 Volume | 容器裡 | Pod 沒了就沒了 |
+| emptyDir | 節點上的暫存資料夾 | Pod 沒了就沒了，但容器重啟還在 |
+| hostPath | Pod 所在那台節點的資料夾 | 跟著那台節點，Pod 換到別台就讀不到 |
+| NFS | 另一台存檔用的機器 | 跟 Pod、節點都無關 |
+| PV／PVC | 管理員或雲端準備好的儲存空間 | 跟 Pod 無關，正式環境的標準做法 |
+
+hostPath 讓 Pod 直接碰節點的檔案，有安全風險；NFS 如果只放在一台機器上，那台一掛資料就讀不到。正式環境會用 PV／PVC：Pod 只要說「我需要 10Gi 的空間」，實際放在哪由管理員或雲端決定。
+
 ## 這些物件會分散在不同節點嗎？
 
 不是全部。只有 **Pod** 會真的被放到某台節點上跑。Deployment、Service、ConfigMap、Secret 都只是存在 etcd 裡的設定紀錄。
 
 這帶出兩個實務上的結論：
 
-- **資料不能只存在單一節點**：Pod 重建後可能被排到別台，所以課堂上用 NFS 讓三台節點共用 `/data`。
-- **服務之間要用 Service 名稱連線**：Pod 的 IP 會變，WordPress 用 `mydb` 這個 Service 名稱去連資料庫，不寫死 IP。
+- **資料不能只存在單一節點**：Pod 重建後可能被排到別台，所以要保存的資料要放在每台節點都讀得到的外部儲存空間（見上一節）。
+- **服務之間要用 Service 名稱連線**：Pod 的 IP 會變，所以一個服務要找另一個服務時，要用對方 Service 的名字，不寫死 IP。
 
 ## 小結
 
 - K8s 的核心是「期望狀態 + 控制迴圈」，自癒就是控制迴圈的結果。
 - 控制平面負責做決定，工作節點負責幹活，所有溝通都經過 API Server。
 - 正式服務一律交給 Deployment 管，直接起的 Pod 只拿來除錯。
-
-
+- 要保存的資料一定要掛 Volume，否則 Pod 一刪就消失。
