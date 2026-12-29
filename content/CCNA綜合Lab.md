@@ -1,5 +1,5 @@
 ---
-title: CCNA 綜合 Lab：VLAN、路由、ACL、NAT、IPsec VPN
+title: CCNA 綜合 Lab（一）觀念篇：VLAN、路由、ACL、NAT、IPsec VPN
 date: 2026-12-18
 tags:
   - CCNA
