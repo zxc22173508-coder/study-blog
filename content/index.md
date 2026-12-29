@@ -7,8 +7,9 @@ date: 2026-12-17
 
 - [[關於我]]
 - [[部落格建置流程圖|我的學習部落格怎麼運作：文章從電腦到網路的五站]]
-- [[CCNA綜合Lab|CCNA 綜合 Lab：VLAN、路由、ACL、NAT、IPsec VPN]]
+- [[CCNA綜合Lab|CCNA 綜合 Lab（一）觀念篇：VLAN、路由、ACL、NAT、IPsec VPN]]
 - [[Git協作與Docker整體概念|Git、GitHub、CI/CD 與 Docker 整體概念]]
 - [[Kubernetes架構與元件|Kubernetes 入門：一張圖看懂 K8s 架構與各元件分工]]
 - [[AWS經典架構|AWS 經典架構：EC2、VPC、S3、監控與部署]]
 - [[VMware-vSphere-Lab|VMware vSphere Lab：巢狀虛擬化、iSCSI 共用儲存與 vMotion／HA／FT]]
+- [[CCNA綜合Lab-實作篇|CCNA 綜合 Lab（二）實作篇：從 VLAN 到 IPsec VPN 的設定步驟]]
