@@ -35,7 +35,7 @@ interface vlan 99
  ip address <管理 IP> <遮罩>
  no shutdown
 exit
-ip default-gateway <VLAN 99 的 Gateway>
+ip default-gateway 10.1.99.254
 ```
 
 ### 建 VLAN、分配 Access port
@@ -58,7 +58,7 @@ interface range f0/11-14
 ```
 interface range f0/23-24
  switchport mode trunk
- switchport trunk allowed vlan 12,13,99
+ switchport trunk allowed vlan 12,13,14,99
  switchport trunk native vlan 99
 ```
 
@@ -79,7 +79,7 @@ interface f0/0.2
 ...
 interface f0/0.99
  encapsulation dot1Q 99 native
- ip address <VLAN 99 的 Gateway> <遮罩>
+ ip address 10.1.99.254 255.255.255.0
 ```
 
 - 實體介面 f0/0 要 `no shutdown`，子介面才會起來。
