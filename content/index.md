@@ -14,3 +14,4 @@ date: 2026-12-17
 - [[VMware-vSphere-Lab|VMware vSphere Lab：巢狀虛擬化、iSCSI 共用儲存與 vMotion／HA／FT]]
 - [[CCNA綜合Lab-實作篇|CCNA 綜合 Lab（二）實作篇：從 VLAN 到 IPsec VPN 的設定步驟]]
 - [[AmazonRDS整體概念|Amazon RDS 整體概念：搬遷、連線、權限、監控、優化與備份]]
+- [[CloudFormation整體概念|AWS CloudFormation 整體概念：範本、堆疊、變更集與漂移]]
