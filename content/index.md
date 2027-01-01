@@ -19,3 +19,4 @@ date: 2026-12-17
 - [[IAM整體概念|AWS IAM 整體概念：身分、政策與最小權限]]
 - [[Trivy上線前資安檢查整體概念|Trivy 上線前資安檢查整體概念：套件漏洞、機密、設定與基底映像檔]]
 - [[Linux-Server-Lab課程實作|Linux server Lab 課程實作：架構與九個服務解說]]
+- [[AWS-CICD整體概念|AWS CI/CD 整體概念：CodeCommit、CodePipeline、CodeBuild 與 Amplify]]
