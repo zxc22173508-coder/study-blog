@@ -71,11 +71,12 @@ tags: [標籤一, 標籤二]
 2. 讀 `wiki/index.md`，知道已經有哪些概念頁。
 3. 檢查新文章的 frontmatter：補齊 `title`、`date`，補 2～3 個 `tags`。
 4. 找出跟其他 `content/` 文章相關的地方，加 `[[ ]]` 連結。**不改我的句子。**
-5. 把文章裡的新概念收進 `wiki/`（照第 2 節「wiki 的寫法」），更新 `index.md`、記 `log.md`。
-6. 做「公開前檢查」（第 7 節）。
-7. 用 Git commit（照第 8 節），**不要 push**。
-8. 交報告給我，格式見第 9 節。
-9. 我回「OK」才 push。push 後等 GitHub Actions 跑完，告訴我文章網址。
+5. 把新文章加進首頁 `content/index.md` 的文章清單，同時把檔名（不含 `.md`）加進 `quartz.ts` 裡探索清單的排序陣列 `order`，**兩邊順序要一樣**。沒加進 `quartz.ts` 的文章，會排到左側探索清單的最後面。調整首頁順序時，`quartz.ts` 也要一起改。
+6. 把文章裡的新概念收進 `wiki/`（照第 2 節「wiki 的寫法」），更新 `index.md`、記 `log.md`。
+7. 做「公開前檢查」（第 7 節）。
+8. 用 Git commit（照第 8 節），**不要 push**。
+9. 交報告給我，格式見第 9 節。
+10. 我回「OK」才 push。push 後等 GitHub Actions 跑完，告訴我文章網址。
 
 ## 7. 公開前檢查
 
@@ -89,6 +90,7 @@ tags: [標籤一, 標籤二]
 - [ ] 每篇文章都有 `title` 和 `date`
 - [ ] 文章沒有連到 `wiki/` 或 `raw/`
 - [ ] 差異裡沒有改到我的內文（只有 frontmatter 和 `[[ ]]` 的變動）
+- [ ] 新文章有加進 `content/index.md` 和 `quartz.ts` 的排序清單，兩邊順序一樣
 
 有任何一項不過，停下來告訴我，不要 commit。
 
