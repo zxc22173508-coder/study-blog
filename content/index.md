@@ -14,6 +14,7 @@ date: 2026-12-17
 - [[Git協作與Docker整體概念|Git、GitHub、CI/CD 與 Docker 整體概念]]
 - [[AWS經典架構|AWS 經典架構：EC2、VPC、S3、監控與部署]]
 - [[AmazonRDS整體概念|Amazon RDS 整體概念：搬遷、連線、權限、監控、優化與備份]]
+- [[PostgreSQL資料庫維運整體概念|PostgreSQL 資料庫維運整體概念：連線、權限、索引、備份與告警]]
 - [[IAM整體概念|AWS IAM 整體概念：身分、政策與最小權限]]
 - [[CloudFormation整體概念|AWS CloudFormation 整體概念：範本、堆疊、變更集與漂移]]
 - [[Prometheus服務監控整體概念|Prometheus 服務監控整體概念：Exporter、抓取、PromQL 與告警]]

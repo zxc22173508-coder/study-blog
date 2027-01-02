@@ -20,6 +20,7 @@ ExternalPlugin.Explorer({
       "Git協作與Docker整體概念",
       "AWS經典架構",
       "AmazonRDS整體概念",
+      "PostgreSQL資料庫維運整體概念",
       "IAM整體概念",
       "CloudFormation整體概念",
       "Prometheus服務監控整體概念",
