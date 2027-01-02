@@ -5,6 +5,8 @@ import * as ExternalPlugin from "./.quartz/plugins"
 // 首頁新增或調整文章順序時，這裡的清單也要一起改（填檔名，不含 .md）
 // 清單外的項目排在後面：資料夾在前，再依標題排序
 // 注意：sortFn 會被轉成字串在瀏覽器執行，清單一定要寫在函式裡面，不能拉到外面
+// 函式裡也不要用 const 另外命名小函式（例如 const rank = () => ...），
+// 建置時會被加上瀏覽器沒有的 __name()，探索清單就會整個空掉
 // 必須放在 loadQuartzConfig() 之前
 ExternalPlugin.Explorer({
   sortFn: (a, b) => {
@@ -25,16 +27,14 @@ ExternalPlugin.Explorer({
       "AWS-CICD整體概念",
       "Kubernetes架構與元件",
     ]
-    const rank = (n) => {
+    const [ra, rb] = [a, b].map((n) => {
       let name = n.slugSegment ?? ""
       try {
         name = decodeURIComponent(name)
       } catch (e) {}
       const i = order.findIndex((o) => o.toLowerCase() === name.toLowerCase())
       return i === -1 ? order.length : i
-    }
-    const ra = rank(a)
-    const rb = rank(b)
+    })
     if (ra !== rb) return ra - rb
     if (a.isFolder === b.isFolder) {
       return (a.displayName ?? "").localeCompare(b.displayName ?? "", undefined, {
